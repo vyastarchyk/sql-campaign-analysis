@@ -1,0 +1,6 @@
+campaign_id,campaign_name,send_date,offer_type,offer_value
+101,Summer Sale,2024-06-01,discount,20
+102,Flash Sale,2024-06-15,discount,15
+103,Referral Bonus,2024-07-01,referral,10
+104,Welcome Offer,2024-07-15,discount,25
+105,Retention Deal,2024-08-01,discount,30

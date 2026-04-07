@@ -1,134 +1,169 @@
 # SQL Campaign Analysis – Marketing Performance
 
 **Author:** [Your Name]  
-**Date:** [Current Date]  
 **Tools:** MySQL, SQL (JOINs, Aggregations, Window Functions)
+
+---
 
 ## Project Overview
 
-Analyzed email marketing campaign performance using SQL. Evaluated conversion rates by campaign, region, customer plan type, and monthly trends.
+Analyzed 5 email marketing campaigns to identify which campaigns, regions, and customer segments drive the highest conversion rates.
 
-## Database Schema
+**Key Question:** Which marketing campaigns perform best, and for which customers?
 
-- **users** (20 rows): customer information
-- **campaigns** (5 rows): marketing campaigns  
-- **clicks** (25 rows): click and conversion tracking
+**Answer:** Retention Deal campaign achieved 75% conversion; East region converted at 83%.
+
+---
+
+## Dataset
+
+| File | Rows | Description |
+|------|------|-------------|
+| `users.csv` | 20 | Customer information (region, plan type, join date) |
+| `campaigns.csv` | 5 | Campaign details (offer type, offer value, send date) |
+| `clicks.csv` | 25 | Click tracking (which user clicked which campaign, converted or not) |
+
+### Database Schema
+
+┌─────────────┐ ┌─────────────┐ ┌─────────────┐
+│ users │ │ campaigns │ │ clicks │
+├─────────────┤ ├─────────────┤ ├─────────────┤
+│ user_id (PK)│ │campaign_id(PK) │ click_id(PK)│
+│ email │ │campaign_name│ │ user_id (FK)│
+│ region │ │ send_date │ │campaign_id(FK)
+│ join_date │ │ offer_type │ │ click_date │
+│ plan_type │ │ offer_value │ │ converted │
+└─────────────┘ └─────────────┘ └─────────────┘
+
+
+---
 
 ## Key Findings
 
 | Metric | Result |
 |--------|--------|
-| Best campaign | Retention Deal (75% conversion) |
-| Best region | East (83.33% conversion) |
-| Best plan type | Standard (55.56% conversion) |
-| Data quality | 100% clean – no missing relationships |
+| Best campaign | Retention Deal – 75.00% conversion |
+| Best region | East – 83.33% conversion |
+| Best customer plan | Standard – 55.56% conversion |
+| Data quality | 100% clean (no missing relationships) |
+| Monthly trend | August spike at 75% (Retention Deal) |
 
-## SQL Skills Demonstrated
+### Campaign Performance Table
 
-- INNER JOIN / LEFT JOIN
-- GROUP BY with aggregations (COUNT, SUM, ROUND)
-- Window Functions (RANK)
-- Date formatting (DATE_FORMAT)
-- Data quality validation
+| Campaign | Conversion Rate |
+|----------|-----------------|
+| Retention Deal | 75.00% |
+| Flash Sale | 50.00% |
+| Referral Bonus | 40.00% |
+| Summer Sale | 33.33% |
+| Welcome Offer | 25.00% |
 
-## Queries Included
+### Regional Performance Table
 
-1. Basic JOIN – click data with user/campaign info
-2. Conversion rate by campaign
-3. Conversion rate by region
-4. Conversion rate by plan type
-5. Campaign performance ranking (window function)
-6. Data quality check – users with no clicks
-7. Monthly conversion trends
-
-## How to Reproduce
-
-mysql -u root -p campaign_analysis < queries.sql
-
-## Contact
-
-LinkedIn: linkedin.com/in/yourusername
-GitHub: github.com/yourusername
-
+| Region | Conversion Rate |
+|--------|-----------------|
+| East | 83.33% |
+| West | 42.86% |
+| South | 33.33% |
+| North | 16.67% |
 
 ---
 
-### Step 2: Create report.md
+## SQL Queries Included
 
-Create `report.md` in your project folder:
+| # | Query | Skills Demonstrated |
+|---|-------|---------------------|
+| 1 | Basic JOIN – click data with user/campaign info | INNER JOIN, LIMIT |
+| 2 | Conversion rate by campaign | GROUP BY, COUNT, SUM, ROUND |
+| 3 | Conversion rate by region | GROUP BY, aggregation |
+| 4 | Conversion rate by plan type | GROUP BY, aggregation |
+| 5 | Campaign performance ranking | RANK() window function |
+| 6 | Data quality – users with no clicks | LEFT JOIN, IS NULL |
+| 7 | Monthly conversion trends | DATE_FORMAT, GROUP BY |
 
-```markdown
-# SQL Campaign Analysis – Executive Summary
+---
 
-## Business Problem
+## How to Reproduce
 
-Marketing team ran 5 email campaigns in Q2-Q3 2024. Need to identify:
-- Which campaigns drive highest conversions
-- Which regions/customer segments respond best
-- Monthly performance trends
+### Prerequisites
 
-## Data Overview
+- MySQL installed (Version 8.0+)
+- MySQL credentials (username/password)
 
-| Table | Rows | Description |
-|-------|------|-------------|
-| users | 20 | Customer demographics |
-| campaigns | 5 | Campaign details |
-| clicks | 25 | Click and conversion tracking |
+### Steps
 
-## Results
+# 1. Create database and load data
+mysql -u root -p campaign_analysis < setup_database.sql
 
-### Campaign Performance
+# 2. Run analysis queries
+mysql -u root -p campaign_analysis < queries.sql
 
-| Campaign | Clicks | Conversions | Rate |
-|----------|--------|-------------|------|
-| Retention Deal | 4 | 3 | **75.00%** |
-| Flash Sale | 6 | 3 | 50.00% |
-| Referral Bonus | 5 | 2 | 40.00% |
-| Summer Sale | 6 | 2 | 33.33% |
-| Welcome Offer | 4 | 1 | 25.00% |
+# 3. Or run queries interactively
+mysql -u root -p campaign_analysis
+SOURCE queries.sql;
 
-### Regional Performance
+##Quick Test
 
-| Region | Clicks | Conversions | Rate |
-|--------|--------|-------------|------|
-| East | 6 | 5 | **83.33%** |
-| West | 7 | 3 | 42.86% |
-| South | 6 | 2 | 33.33% |
-| North | 6 | 1 | 16.67% |
+After loading data, run this query to verify:
 
-### Customer Plan Performance
+SELECT COUNT(*) FROM users;
+-- Expected: 20
 
-| Plan | Clicks | Conversions | Rate |
-|------|--------|-------------|------|
-| Standard | 9 | 5 | **55.56%** |
-| Premium | 5 | 2 | 40.00% |
-| Basic | 11 | 4 | 36.36% |
+SELECT COUNT(*) FROM campaigns;
+-- Expected: 5
 
-### Monthly Trends
+SELECT COUNT(*) FROM clicks;
+-- Expected: 25
 
-| Month | Clicks | Conversions | Rate |
-|-------|--------|-------------|------|
-| June | 12 | 5 | 41.67% |
-| July | 9 | 3 | 33.33% |
-| August | 4 | 3 | **75.00%** |
+##Repository Structure
 
-## Recommendations
+project2-sql-campaign-analysis/
+├── README.md                 # This file
+├── report.md                 # Executive summary with recommendations
+├── queries.sql               # All 7 SQL queries
+├── data/
+│   ├── users.csv             # Customer data (20 rows)
+│   ├── campaigns.csv         # Campaign data (5 rows)
+│   └── clicks.csv            # Click tracking (25 rows)
+└── .gitignore                # Git ignore file
 
-1. **Scale Retention Deal** – Highest performing campaign (75% conversion)
-2. **Target East region** – 83% conversion rate vs 42% average elsewhere
-3. **Focus on Standard plan customers** – 55.56% conversion rate
-4. **Investigate North region** – Only 16.67% conversion (below average)
+##Skills Demonstrated
+Skill	How Shown
+INNER JOIN	Combined clicks with users and campaigns
+LEFT JOIN	Data quality check (users with no clicks)
+GROUP BY	Conversion rates by segment
+Aggregations	COUNT, SUM, ROUND
+Window Function	RANK() to rank campaign performance
+Date formatting	DATE_FORMAT for monthly trends
+Data validation	NULL checking, orphaned records
 
-## Next Steps
+##Business Recommendations
 
-- Run A/B test on Retention Deal vs Flash Sale
-- Personalize offers for North region
-- Test higher offer values for Basic plan customers
+    Scale Retention Deal – Highest performing campaign (75% conversion)
 
-## SQL Queries Used
+    Target East region – 83% conversion vs 42% average elsewhere
 
-- INNER JOIN / LEFT JOIN for table relationships
-- GROUP BY with COUNT, SUM, ROUND aggregations
-- Window Function (RANK) for campaign ranking
-- DATE_FORMAT for monthly grouping
-- NULL checking for data validation
+    Focus on Standard plan customers – 56% conversion rate
+
+    Investigate North region – Only 17% conversion (below average)
+
+## Future Improvements
+
+    Run A/B test on Retention Deal vs Flash Sale
+
+    Personalize offers for East region
+
+    Test higher offer values for Basic plan customers
+
+    Add cost-per-conversion analysis
+
+## Contact
+
+**LinkedIn:** linkedin.com/in/vyastarchyk  
+**GitHub:** github.com/vyastarchyk 
+
+*Open to remote entry-level Data Analyst opportunities. Please connect on LinkedIn.*
+
+##  License
+
+This project is for portfolio purposes only. Synthetic data – no real customer information.

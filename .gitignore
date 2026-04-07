@@ -1,5 +1,11 @@
-echo ".ipynb_checkpoints/" > .gitignore
-echo "__pycache__/" >> .gitignore
-echo "*.pyc" >> .gitignore
-git add .gitignore
-git commit -m "Add .gitignore"
+# MySQL
+*.sql~
+*.db
+
+# Python
+__pycache__/
+*.pyc
+
+# Windows
+Thumbs.db
+.DS_Store
